@@ -99,7 +99,7 @@ func getJSONSchemaForOpenAPI3Schema(oai *Schema) map[string]interface{} {
 		jss["items"] = getJSONSchemaForOpenAPI3Schema(oai.Items)
 	}
 	if oai.MaxLength != 0 {
-		jss["maxLength"] = oai.MaxLength
+		jss["maxLength"] = float64(oai.MaxLength)
 	}
 	if oai.Pattern != "" {
 		jss["pattern"] = oai.Pattern

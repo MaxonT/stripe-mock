@@ -47,3 +47,13 @@ func TestValidator_Reference(t *testing.T) {
 	assert.NoError(t, v.Validate("hello"))
 	assert.Error(t, v.Validate(123))
 }
+
+func TestValidator_MaxLength(t *testing.T) {
+	schema := Schema{Type: "string", MaxLength: 3}
+	v, err := GetValidatorForOpenAPI3Schema(&schema, nil)
+	assert.NoError(t, err)
+	assert.NoError(t, v.Validate("abc"))
+	assert.NoError(t, v.Validate("予約金"))
+	assert.Error(t, v.Validate("abcd"))
+	assert.Error(t, v.Validate("予約金額"))
+}

@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strconv"
 	"time"
+	"unicode/utf8"
 
 	"github.com/lestrrat-go/pdebug"
 )
@@ -56,7 +57,7 @@ func (sc *StringConstraint) Validate(v interface{}) (err error) {
 		if pdebug.Enabled {
 			pdebug.Printf("Checking MaxLength (%d)", sc.maxLength)
 		}
-		if ls > sc.maxLength {
+		if utf8.RuneCountInString(str) > sc.maxLength {
 			return errors.New("string longer than maxLength " + strconv.Itoa(sc.maxLength))
 		}
 	}
